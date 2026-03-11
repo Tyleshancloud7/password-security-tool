@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Password Analyzer</title>
+  <title>Password Security Tool</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -18,13 +18,14 @@
       background: #1e293b;
       padding: 24px;
       border-radius: 12px;
-      width: 360px;
+      width: 380px;
       box-shadow: 0 8px 20px rgba(0,0,0,0.3);
     }
 
     h1 {
       margin-top: 0;
       text-align: center;
+      font-size: 28px;
     }
 
     input {
@@ -57,28 +58,60 @@
       font-weight: bold;
       text-align: center;
     }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .generate-btn {
+      background: #22c55e;
+      color: black;
+    }
+
+    .copy-btn {
+      background: #38bdf8;
+      color: black;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>Password Strength Analyzer</h1>
+    <h1>Password Security Tool</h1>
 
-    <input type="password" id="passwordInput" placeholder="Enter password">
+    <input type="text" id="passwordInput" placeholder="Enter or generate a password">
 
     <div id="strengthBar">
       <div id="barFill"></div>
     </div>
 
     <p id="strengthResult">Strength:</p>
+
+    <div class="buttons">
+      <button class="generate-btn" id="generateBtn">Generate Password</button>
+      <button class="copy-btn" id="copyBtn">Copy Password</button>
+    </div>
   </div>
 
   <script>
     const passwordInput = document.getElementById("passwordInput");
     const strengthResult = document.getElementById("strengthResult");
     const barFill = document.getElementById("barFill");
+    const generateBtn = document.getElementById("generateBtn");
+    const copyBtn = document.getElementById("copyBtn");
 
-    passwordInput.addEventListener("input", function() {
-      let password = passwordInput.value;
+    function checkStrength(password) {
       let strength = 0;
 
       if (password.length >= 8) strength++;
@@ -86,6 +119,12 @@
       if (/[a-z]/.test(password)) strength++;
       if (/[0-9]/.test(password)) strength++;
       if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+      if (password.length === 0) {
+        strengthResult.textContent = "Strength:";
+        barFill.style.width = "0%";
+        return;
+      }
 
       if (strength <= 2) {
         strengthResult.textContent = "Strength: Weak";
@@ -100,12 +139,33 @@
         barFill.style.width = "100%";
         barFill.style.background = "green";
       }
+    }
 
-      if (password.length === 0) {
-        strengthResult.textContent = "Strength:";
-        barFill.style.width = "0%";
+    function generatePassword() {
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
+      let password = "";
+
+      for (let i = 0; i < 12; i++) {
+        password += chars[Math.floor(Math.random() * chars.length)];
       }
+
+      passwordInput.value = password;
+      checkStrength(password);
+    }
+
+    function copyPassword() {
+      passwordInput.select();
+      passwordInput.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(passwordInput.value);
+      alert("Password copied!");
+    }
+
+    passwordInput.addEventListener("input", function() {
+      checkStrength(passwordInput.value);
     });
+
+    generateBtn.addEventListener("click", generatePassword);
+    copyBtn.addEventListener("click", copyPassword);
   </script>
 </body>
 </html>
