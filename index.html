@@ -92,6 +92,8 @@
 
     <input type="text" id="passwordInput" placeholder="Enter or generate a password">
 
+<button id="toggleBtn">Show Password</button>
+
     <div id="strengthBar">
       <div id="barFill"></div>
     </div>
@@ -110,6 +112,30 @@
     const barFill = document.getElementById("barFill");
     const generateBtn = document.getElementById("generateBtn");
     const copyBtn = document.getElementById("copyBtn");
+const toggleBtn = document.getElementById("toggleBtn");
+
+toggleBtn.addEventListener("click", function() {
+
+if(passwordInput.type === "password"){
+passwordInput.type = "text";
+toggleBtn.textContent = "Hide Password";
+}
+else{
+passwordInput.type = "password";
+toggleBtn.textContent = "Show Password";
+}
+
+});
+#toggleBtn {
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #f59e0b;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
 
     function checkStrength(password) {
       let strength = 0;
