@@ -2,12 +2,15 @@
 
 A web-based cybersecurity tool that analyzes password strength in real time.
 
+## Live Demo
+https://tyleshancloud7.github.io/password-security-tool/
+
 ## Features
 
 - Password strength detection
 - Weak / Medium / Strong classification
 - Visual strength meter
-- Real-time analysis
+- Real-time password analysis
 
 ## Technologies Used
 
@@ -15,12 +18,12 @@ A web-based cybersecurity tool that analyzes password strength in real time.
 - CSS
 - JavaScript
 
-## How to Run
+## How to Run Locally
 
-Open the file in a browser:
-
-password-analyzer.html
+1. Clone the repository
+2. Open `index.html` in your browser
 
 ## Author
 
 Tylesha Alexander
+Cybersecurity | GRC | Vulnerability Management
